@@ -33,8 +33,16 @@ node build.mjs
    `facebook` (ჯგუფის ბმული), `messenger` (`https://m.me/შენი-გვერდი`), `whatsapp` (ციფრებით, მაგ. `995599123456`).
 3. **ფოტოები.** `assets/img/products/` — თითოეულ პროდუქტს სჭირდება სამი ფაილი:
    `slug.jpg`, `slug.webp`, `slug@sm.webp` (კვადრატული, 900×900).
-   ახლა იქ დევს ფეისბუქის პოსტებიდან აღებული ფოტოები — ჩაანაცვლე
-   ორიგინალებით. კვადრატად დასაჭრელად:
+
+   ახლა იქ დევს **დახატული ქილები** — ისინი გენერირდება კოდიდან:
+   ```bash
+   node tools/render.mjs        # ყველა პროდუქტის ქილა/ბოთლი
+   node tools/render-hero.mjs   # მთავარი გვერდის ვიზუალი
+   ```
+   ფერი, ხუფის ფერი და ჭურჭლის ტიპი იწერება `tools/mockup.mjs`-ის ზედა ნაწილში (`looks`).
+
+   ფეისბუქიდან აღებული ნამდვილი ფოტოები შენახულია `assets/img/photos/`-ში.
+   როცა ნამდვილი პროდუქტის ფოტოებს გადაიღებ, ჩაანაცვლე — კვადრატად დასაჭრელად:
    ```bash
    convert ფოტო.jpg -resize 900x900^ -gravity center -extent 900x900 -quality 88 assets/img/products/slug.jpg
    convert assets/img/products/slug.jpg -quality 80 assets/img/products/slug.webp

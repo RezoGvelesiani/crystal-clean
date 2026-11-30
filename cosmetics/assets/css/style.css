@@ -154,7 +154,7 @@ header.site{
 .hero-usp svg{width:17px;height:17px;color:var(--gold);flex:0 0 auto}
 .hero-media{position:relative}
 .hero-media img{
-  width:100%;aspect-ratio:5/6;max-height:600px;object-fit:cover;
+  width:100%;height:auto;aspect-ratio:5/6;max-height:600px;object-fit:cover;
   border-radius:52% 48% 46% 54% / 42% 44% 56% 58%;box-shadow:var(--shadow-lg)
 }
 .hero-badge{
@@ -183,7 +183,7 @@ header.site{
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .card-body{padding:1.25rem 1.3rem 1.4rem;display:flex;flex-direction:column;flex:1}
 .card-media{position:relative;display:block;background:var(--cream-dk)}
-.card-media img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.card-media img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .badges{position:absolute;top:12px;left:12px;display:flex;flex-wrap:wrap;gap:6px}
 .badge{
   background:rgba(255,255,255,.94);color:var(--forest);font-size:.72rem;font-weight:600;
@@ -243,7 +243,7 @@ header.site{
 .crumbs a{text-decoration:none;color:var(--muted)}
 .crumbs a:hover{color:var(--forest);text-decoration:underline}
 .pdp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,4vw,3.5rem);align-items:start;padding:1.5rem 0 1rem}
-.pdp-media img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
+.pdp-media img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow-lg)}
 .pdp h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:.2em}
 .pdp .sub{color:var(--muted);font-size:1.02rem;margin-bottom:1.1rem}
 .pdp .pdp-price{font-family:var(--head);font-size:1.75rem;color:var(--forest);font-weight:600;margin:.4rem 0 .2rem}
@@ -279,7 +279,7 @@ details.acc .acc-body{padding:0 1.3rem 1.25rem;color:var(--ink-soft);font-size:.
 .post-date{font-size:.84rem;color:var(--muted)}
 .post-body{font-size:1.04rem;color:var(--ink-soft)}
 .post-body h2{color:var(--ink);margin-top:2rem}
-.post-hero{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:2rem}
+.post-hero{width:100%;height:auto;aspect-ratio:16/7;object-fit:cover;border-radius:var(--radius-lg);box-shadow:var(--shadow);margin-bottom:2rem}
 
 /* ── კალათა ─────────────────────────────────────────────── */
 .cart-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
