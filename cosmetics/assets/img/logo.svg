@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="KETEA">
-  <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>
-  <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2.4"/>
-  <path d="M50 22c10 13 18 23 18 32a18 18 0 1 1-36 0c0-9 8-19 18-32z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-  <path d="M50 38v34" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
-  <path d="M50 52c-4-3-8-3.6-11-3 1 3.4 4 6.4 8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
-  <path d="M50 62c4-3 8-3.6 11-3-1 3.4-4 6.4-8 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
-</svg>
