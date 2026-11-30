@@ -1,0 +1,10 @@
+{
+  "name": "alkimia-cosmetics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ALKIMIA — ნატურალური კოსმეტიკის სტატიკური საიტი",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
