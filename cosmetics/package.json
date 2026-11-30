@@ -1,9 +1,9 @@
 {
-  "name": "alkimia-cosmetics",
+  "name": "ketea-cosmetics",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "ALKIMIA — ნატურალური კოსმეტიკის სტატიკური საიტი",
+  "description": "KETEA — ნატურალური კოსმეტიკის სტატიკური საიტი",
   "scripts": {
     "build": "node build.mjs"
   }
