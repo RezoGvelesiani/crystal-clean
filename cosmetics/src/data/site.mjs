@@ -24,7 +24,7 @@ export const site = {
   workingHours: 'ორშ.–შაბ. 10:00–20:00',
 
   // ─── სოციალური ქსელები ────────────────────────────────────────
-  facebook: 'https://www.facebook.com/groups/',   // ← ჯგუფის ბმული
+  facebook: 'https://www.facebook.com/share/g/1MnuUaAafR/',   // ← ჯგუფის ბმული
   facebookLabel: 'ფეისბუქ ჯგუფი',
   instagram: '',                                   // ← ინსტაგრამი (არასავალდებულო)
   messenger: 'https://m.me/',                      // ← Messenger ბმული
