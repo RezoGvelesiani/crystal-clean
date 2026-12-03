@@ -449,12 +449,6 @@ logistics_body = page_hero(
 <section class="soft" aria-labelledby="l-facts">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">მთავარი</p><h2 id="l-facts">როგორ მუშაობს მიწოდება</h2><p>ერთი მანქანა, მუდმივი მარშრუტი: თქვენი ობიექტიდან სამრეცხაომდე და უკან.</p></div>
-    <ol class="pstrip">
-      <li class="reveal"><img src="../assets/photos/delivery-van-sm.webp" srcset="../assets/photos/delivery-van-sm.webp 560w, ../assets/photos/delivery-van.webp 960w" sizes="(max-width:900px) 46vw, 280px" width="560" height="420" loading="lazy" decoding="async" alt="მიტანის მანქანა"><b><i>1</i>წაღება</b></li>
-      <li class="reveal"><img src="../assets/photos/washers-sm.webp" srcset="../assets/photos/washers-sm.webp 560w, ../assets/photos/washers.webp 960w" sizes="(max-width:900px) 46vw, 280px" width="560" height="420" loading="lazy" decoding="async" alt="სარეცხი მანქანები სამრეცხაოში"><b><i>2</i>რეცხვა</b></li>
-      <li class="reveal"><img src="../assets/photos/ironer-sm.webp" srcset="../assets/photos/ironer-sm.webp 560w, ../assets/photos/ironer.webp 960w" sizes="(max-width:900px) 46vw, 280px" width="560" height="420" loading="lazy" decoding="async" alt="თეთრეულის დაუთოება"><b><i>3</i>დაუთოება და შეფუთვა</b></li>
-      <li class="reveal"><img src="../assets/photos/hotel-linen-sm.webp" srcset="../assets/photos/hotel-linen-sm.webp 560w, ../assets/photos/hotel-linen.webp 960w" sizes="(max-width:900px) 46vw, 280px" width="560" height="420" loading="lazy" decoding="async" alt="სუფთა თეთრეული სასტუმროში"><b><i>4</i>მიტანა</b></li>
-    </ol>
     {facts([('pin', 'თბილისის მასშტაბით', 'ყველა რაიონში'), ('calendar', 'ყოველდღიურად', 'ან თქვენი მოთხოვნით'), ('loop', 'უწყვეტი მიწოდება', 'სუფთა თეთრეული მუდმივად'), ('van', 'უფასოდ', 'წაღებაც და მიტანაც')])}
   </div>
 </section>
