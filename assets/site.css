@@ -649,3 +649,13 @@ h2{margin:8px 0 10px}
 .ptable-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
 @media (max-width:980px){.ptable-grid{grid-template-columns:1fr;gap:0}.ptable-grid .ptable-wrap+.ptable-wrap{border-top:0;border-top-left-radius:0;border-top-right-radius:0}.ptable-grid .ptable-wrap:first-child{border-bottom-left-radius:0;border-bottom-right-radius:0}.ptable-grid .ptable-wrap+.ptable-wrap thead{display:none}}
 @media (max-width:980px){.ptile.big .pt-price{display:flex;justify-content:flex-end;text-align:right}}
+
+/* main buttons in the laundry-wall sea green instead of gold; gold stays only as small accents */
+.btn-gold{background:linear-gradient(135deg,#2a8a84,#1b5e5a);color:#fff;box-shadow:0 10px 24px -12px rgba(14,59,57,.7)}
+.nav-open .menu .nav-cta a{color:#fff}
+@media (hover:hover){.btn-gold:hover{background:linear-gradient(135deg,#237a74,#0e3b39)}}
+/* home hero photo: same 4:3 frame as the sub-pages */
+.hero-art{max-width:520px}
+.hero-art .frame{aspect-ratio:4/3}
+.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
