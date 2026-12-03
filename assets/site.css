@@ -659,3 +659,89 @@ h2{margin:8px 0 10px}
 .hero-art .frame{aspect-ratio:4/3}
 .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,520px)}
 @media (max-width:980px){.hero-grid{grid-template-columns:1fr}}
+
+/* ======================================================================
+   Warmth layer — mint stays the main colour; warm ivory, sunlight and
+   gold details keep the page from feeling cold and flat
+   ====================================================================== */
+:root{--ivory:#fbf8f2;--sand:#f5ead6;--sun:rgba(255,222,165,.42)}
+body{background:var(--ivory)}
+.site-header{background:rgba(251,248,242,.92)}
+/* mint sections fade into a hint of warmth */
+.soft{background:linear-gradient(180deg,#e5f5f3 0%,#edf6f0 70%,#f3f4ec 100%)}
+/* sunlight on every mint band */
+.hero,.process,.cta-band,.cinfo,footer{background:
+  radial-gradient(720px 420px at 8% -10%,var(--sun),transparent 62%),
+  radial-gradient(520px 360px at 100% 110%,rgba(255,255,255,.35),transparent 60%),
+  linear-gradient(165deg,#9ed6d0,#8eccc6 55%,#7dbfb9)}
+/* soap bubbles drifting in the hero */
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+   radial-gradient(circle at 54% 22%,transparent 15px,rgba(255,255,255,.75) 16px,rgba(255,255,255,.15) 18px,transparent 19px),
+   radial-gradient(circle at 60% 70%,transparent 9px,rgba(255,255,255,.7) 10px,rgba(255,255,255,.1) 12px,transparent 13px),
+   radial-gradient(circle at 47% 82%,transparent 22px,rgba(255,255,255,.55) 23px,rgba(255,255,255,.1) 26px,transparent 27px),
+   radial-gradient(circle at 92% 12%,transparent 12px,rgba(255,255,255,.65) 13px,rgba(255,255,255,.1) 15px,transparent 16px),
+   radial-gradient(circle at 6% 88%,transparent 18px,rgba(255,255,255,.5) 19px,rgba(255,255,255,.1) 21px,transparent 22px);
+  animation:bubbles 14s ease-in-out infinite alternate}
+.hero>.wrap{position:relative;z-index:1}
+@keyframes bubbles{to{transform:translateY(-14px)}}
+/* warm-to-mint icon tiles */
+.card .ico,.feat .ico,.pt-ic{background:linear-gradient(145deg,#fff7e8,#dcefea)}
+/* cards: a faint gold top line always, full on hover */
+.card::before{transform:scaleX(1);opacity:.35;transition:opacity .3s}
+@media (hover:hover){.card:hover::before{opacity:1}}
+.ptile,.facts li,.feat>div,details,.shot,.faq-help{border-color:#e6e4da}
+.ptile.big{background:linear-gradient(180deg,#fff,#fffaf1)}
+/* hero chips and outline buttons get a warm glass look */
+.hero .chips li{background:rgba(255,250,240,.6)}
+.hero .btn-line,.sub-hero .btn-line,.cta-band .btn-line{background:rgba(255,250,240,.35)}
+/* open FAQ answer marked with gold */
+details[open]{box-shadow:inset 3px 0 0 var(--gold),var(--shadow)}
+/* process step numbers in warm gold */
+.steps li::before{background:#fffaf0;color:var(--gold-t)}
+/* form and contact on warm paper */
+input,select,textarea{background:#fdfbf7}
+.quote{background:#fff}
+.price-card{background:linear-gradient(180deg,#fff 60%,#fffaf1)}
+.foot-bottom{background:rgba(255,248,235,.3)}
+@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
+
+/* hero: always-visible play button for the process animation */
+.hero-play{display:inline-flex;align-items:center;gap:12px;margin-top:18px;background:none;border:0;padding:4px 4px 4px 0;font:inherit;font-weight:700;font-size:15px;color:var(--teal-dd);cursor:pointer}
+.hero-play small{font-weight:600;color:#1f4744}
+.hp-ic{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 8px 18px -8px rgba(14,59,57,.6)}
+.hp-ic svg{width:18px;height:18px;fill:var(--teal);margin-left:2px}
+.hp-ic::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(255,255,255,.8);animation:hp-pulse 2.2s ease-out infinite}
+@keyframes hp-pulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.hero .chips{margin-top:16px}
+
+/* price calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px;margin-top:24px;align-items:stretch}
+.calc-main{background:#fff;border:1px solid #e6e4da;border-radius:var(--r);padding:24px}
+.calc-top h3{font-family:var(--serif);font-size:22px;color:var(--teal-dd)}
+.calc-top p{color:var(--muted);font-size:15px;margin-top:4px}
+.calc-rows{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.calc-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:#fdfcf9;transition:border-color .2s,background .2s}
+.calc-row.on{border-color:#9fd3cc;background:#f2faf8}
+.calc-row .pt-ic{width:44px;height:44px;border-radius:14px}
+.calc-row .ic{width:24px;height:24px}
+.calc-name b{display:block;font-family:var(--serif);font-size:15.5px;color:var(--teal-dd);overflow-wrap:normal;word-break:keep-all}
+.calc-name small{font-size:13px;color:var(--muted)}
+.stepper{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff;overflow:hidden}
+.stepper button{width:36px;height:40px;border:0;background:none;font:inherit;font-size:20px;font-weight:700;color:var(--teal);cursor:pointer}
+.stepper input{width:46px;min-height:40px;height:40px;padding:0;border:0;border-radius:0;background:transparent;text-align:center;font-weight:700;font-size:16px;color:var(--teal-dd);-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.calc-sum{display:flex;flex-direction:column;background:linear-gradient(180deg,#fff 55%,#fffaf1);border:1px solid #e6e4da;border-radius:var(--r);padding:24px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.calc-sum::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--gold-l),var(--gold))}
+.calc-total{display:flex;align-items:baseline;gap:6px;margin:6px 0 14px}
+.calc-total b{font-family:var(--serif);font-size:48px;line-height:1;color:var(--teal-dd);font-variant-numeric:tabular-nums}
+.calc-total span{font-size:22px;font-weight:700;color:var(--teal)}
+.calc-flabel{margin-bottom:6px}
+.calc-month{min-height:1.6em;margin:12px 0 16px;font-size:15.5px;color:#12302e}
+.calc-month b{color:var(--teal-dd)}
+.calc-send{margin-top:auto;justify-content:center}
+.calc-note{margin-top:12px;font-size:13px;color:var(--muted)}
+@media (max-width:1100px){.calc-rows{grid-template-columns:1fr}}
+@media (max-width:980px){.calc{grid-template-columns:1fr}}
+@media (max-width:600px){.calc-main,.calc-sum{padding:18px}.calc-total b{font-size:40px}.calc-row{gap:10px;padding:8px 10px}}
+@media (prefers-reduced-motion:reduce){.hp-ic::after{animation:none}}

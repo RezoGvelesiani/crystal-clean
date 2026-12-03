@@ -123,3 +123,32 @@
     }
   })();
 })();
+
+// price calculator: kg steppers, animated total, monthly estimate, WhatsApp hand-off
+(function(){
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-calc]').forEach(function(root){
+    var rows=root.querySelectorAll('.calc-row'),freq=root.querySelector('.calc-freq'),totalEl=root.querySelector('.calc-total b'),
+        monthEl=root.querySelector('.calc-month'),send=root.querySelector('.calc-send'),shown=0;
+    function kg(r){return Math.max(0,parseFloat(String(r.querySelector('input').value).replace(',','.'))||0)}
+    function show(to){
+      var from=shown;shown=to;
+      if(still){totalEl.textContent=to.toFixed(2);return}
+      var t0=performance.now();
+      (function step(n){var k=Math.min(1,(n-t0)/450),e=1-Math.pow(1-k,3);totalEl.textContent=(from+(to-from)*e).toFixed(2);if(k<1)requestAnimationFrame(step)})(t0);
+    }
+    function calc(){
+      var t=0,lines=[];
+      rows.forEach(function(r){var k=kg(r),p=parseFloat(r.dataset.price);r.classList.toggle('on',k>0);
+        if(k>0){t+=k*p;lines.push('• '+r.dataset.name+': '+k+' კგ × '+p.toFixed(2)+' ₾ = '+(k*p).toFixed(2)+' ₾')}});
+      var o=freq.options[freq.selectedIndex],m=parseFloat(o.value);
+      show(t);
+      monthEl.innerHTML=(m>1&&t>0)?'თვეში დაახლოებით <b>'+Math.round(t*m).toLocaleString('ka-GE')+' ₾</b>':'';
+      send.href='https://wa.me/995500500256?text='+encodeURIComponent('გამარჯობა! საიტზე გამოვთვალე:\n'+(lines.join('\n')||'—')+'\nერთ მიტანაზე: '+t.toFixed(2)+' ₾\nსიხშირე: '+o.text+(m>1&&t>0?'\nთვეში ≈ '+Math.round(t*m)+' ₾':'')+'\n\nგთხოვთ, დამიკავშირდეთ.');
+    }
+    root.addEventListener('click',function(e){var b=e.target.closest('[data-step]');if(!b)return;
+      var i=b.closest('.calc-row').querySelector('input');i.value=Math.max(0,(parseFloat(i.value)||0)+parseFloat(b.dataset.step));calc();
+      b.closest('.calc-row').animate&&!still&&b.closest('.calc-row').animate([{transform:'scale(1)'},{transform:'scale(1.015)'},{transform:'scale(1)'}],{duration:220})});
+    root.addEventListener('input',calc);root.addEventListener('change',calc);calc();
+  });
+})();

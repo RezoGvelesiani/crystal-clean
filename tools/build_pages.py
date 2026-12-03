@@ -185,10 +185,37 @@ def price_tile(item, unit='/ კგ', big=False):
             f'<span class="pt-price"><b>{money(item["price"])} ₾</b><small>{unit}</small></span></li>')
 
 TOP3 = ['Linens', 'Towels', 'Bathrobe']
+CALC_ITEMS = ['Linens', 'Towels', 'Bathrobe', 'Pillow', 'Blanket', 'Tablecloth']
+
+def calc_block(idp):
+    """Price calculator: kg steppers per item, animated total, monthly estimate, send to WhatsApp."""
+    rows = ''.join(
+        f'<li class="calc-row" data-name="{esc(BY_EN[k]["ka"])}" data-price="{money(BY_EN[k]["price"])}">'
+        f'<span class="pt-ic">{icon(k)}</span>'
+        f'<span class="calc-name"><b>{esc(BY_EN[k]["ka"])}</b><small>{money(BY_EN[k]["price"])} ₾ / კგ</small></span>'
+        f'<span class="stepper"><button type="button" data-step="-5" aria-label="{esc(BY_EN[k]["ka"])}: 5 კგ-ით ნაკლები">−</button>'
+        f'<input id="{idp}-{i}" type="number" inputmode="decimal" min="0" step="1" value="{20 if i == 0 else (10 if i == 1 else 0)}" aria-label="{esc(BY_EN[k]["ka"])} — კგ">'
+        f'<button type="button" data-step="5" aria-label="{esc(BY_EN[k]["ka"])}: 5 კგ-ით მეტი">+</button></span></li>'
+        for i, k in enumerate(CALC_ITEMS))
+    return f'''<div class="calc reveal" data-calc>
+      <div class="calc-main">
+        <div class="calc-top"><h3>გამოთვალეთ ღირებულება</h3><p>მიუთითეთ სავარაუდო წონა (კგ) ერთ მიტანაზე.</p></div>
+        <ul class="calc-rows">{rows}</ul>
+      </div>
+      <aside class="calc-sum" aria-live="polite">
+        <p class="pc-label">ერთი მიტანის ღირებულება</p>
+        <p class="calc-total"><b>0.00</b> <span>₾</span></p>
+        <label class="calc-flabel" for="{idp}-freq">სიხშირე</label>
+        <select class="calc-freq" id="{idp}-freq"><option value="1">ერთჯერადად</option><option value="4.3">კვირაში ერთხელ</option><option value="13">კვირაში 3-ჯერ</option><option value="30" selected>ყოველდღიურად</option></select>
+        <p class="calc-month"></p>
+        <a class="btn btn-gold calc-send" href="{wa('გამარჯობა!')}" target="_blank" rel="noopener noreferrer">გაგზავნეთ გათვლა WhatsApp-ზე</a>
+        <p class="calc-note">სავარაუდო გათვლა ფასების სიის მიხედვით. უფასო წაღება-მიტანა შედის.</p>
+      </aside>
+    </div>'''
+
 
 # ---------------------------------------------------------------- 1. home page price block
-home_tiles = ''.join(price_tile(BY_EN[k], big=True) for k in TOP3) + ''.join(
-    price_tile(BY_EN[k]) for k in ['Tablecloth', 'Pillow', 'Blanket'])
+home_tiles = ''.join(price_tile(BY_EN[k], big=True) for k in TOP3)
 HOME_PRICES = f'''<!-- PRICES:START -->
 <section id="prices" aria-labelledby="prices-title">
   <div class="wrap">
@@ -198,6 +225,7 @@ HOME_PRICES = f'''<!-- PRICES:START -->
       <p>რეცხვა და დაუთოება — ფასი 1 კგ-ზე. წაღება და მიტანა თბილისში — უფასოდ.</p>
     </div>
     <ul class="ptiles ptiles-home">{home_tiles}</ul>
+    {calc_block('hc')}
     <div class="prices-actions reveal">
       <a class="btn btn-teal" href="prices/">ყველა ფასი <span aria-hidden="true">→</span></a>
       <a class="btn btn-ghost" href="assets/docs/Crystal-Clean-Price-List-2026.pdf" download>ფასების სია (PDF)</a>
@@ -241,6 +269,7 @@ prices_body = page_hero(
       <p>სასტუმრო, რესტორანი, ფიტნეს ცენტრი, სპორტული სკოლა — რეცხვა და დაუთოება ერთ ფასში.</p></div>
     <ul class="ptiles ptiles-top">{''.join(price_tile(BY_EN[k], big=True) for k in TOP3)}</ul>
     <ul class="ptiles ptiles-list">{''.join(price_tile(i) for i in rest)}</ul>
+    {calc_block('pc')}
     {facts([('drop', 'ECOLAB-ის საშუალებები', 'ქსოვილის ტიპის მიხედვით'), ('van', 'უფასო წაღება-მიტანა', 'თბილისის მასშტაბით'), ('box', 'მარკირებული შეფუთვა', 'ტიპი და რაოდენობა')])}
   </div>
 </section>
