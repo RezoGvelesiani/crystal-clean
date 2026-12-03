@@ -449,7 +449,6 @@ logistics_body = page_hero(
 <section class="soft" aria-labelledby="l-facts">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">მთავარი</p><h2 id="l-facts">როგორ მუშაობს მიწოდება</h2><p>ერთი მანქანა, მუდმივი მარშრუტი: თქვენი ობიექტიდან სამრეცხაომდე და უკან.</p></div>
-    {ROUTE}
     {facts([('pin', 'თბილისის მასშტაბით', 'ყველა რაიონში'), ('calendar', 'ყოველდღიურად', 'ან თქვენი მოთხოვნით'), ('loop', 'უწყვეტი მიწოდება', 'სუფთა თეთრეული მუდმივად'), ('van', 'უფასოდ', 'წაღებაც და მიტანაც')])}
   </div>
 </section>
