@@ -244,7 +244,8 @@ hotels_body = page_hero(
     art='\n    <div class="hero-art"><div class="frame"><img src="../assets/photos/team-hero.webp" width="959" height="1199" fetchpriority="high" decoding="async" alt="Crystal Clean-ის თანამშრომელი სასტუმროს თეთრეულს სარეცხ მანქანაში ტვირთავს"></div></div>') + f'''
 <section class="soft" aria-labelledby="h-items">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">რას ვრეცხავთ</p><h2 id="h-items">სასტუმროს მთელი ტექსტილი</h2><p>ფასი 1 კგ-ზე, რეცხვა და დაუთოება ერთად.</p></div>
+    <div class="split-head reveal"><div class="head"><p class="eyebrow">რას ვრეცხავთ</p><h2 id="h-items">სასტუმროს მთელი ტექსტილი</h2><p>ფასი 1 კგ-ზე, რეცხვა და დაუთოება ერთად. ზეწრები, ბალიშის პირები და პირსახოცები — დაკეცილი და შეფუთული.</p></div>
+      <img class="split-img" src="../assets/photos/hotel-linen.webp" srcset="../assets/photos/hotel-linen-sm.webp 560w, ../assets/photos/hotel-linen.webp 960w" sizes="(max-width:600px) 92vw, 460px" width="960" height="720" loading="lazy" decoding="async" alt="დაკეცილი თეთრი ზეწრები, ბალიშის პირი და პირსახოცები"></div>
     <ul class="ptiles ptiles-6">{''.join(price_tile(i) for i in hotel_items)}</ul>
   </div>
 </section>
@@ -277,7 +278,7 @@ restaurants_body = page_hero(
     'რესტორნები', 'რესტორნებისთვის', 'რესტორნის სუფრებისა და ხელსახოცების რეცხვა',
     'სუფრები, ხელსახოცები და სამზარეულოს ფორმები — ცხიმიანი ლაქების სწორი დამუშავებით. მიწოდება თბილისის მასშტაბით, უფასოდ.',
     btn_wa(R_TEXT) + '<a class="btn btn-line" href="../prices/">ფასები</a>',
-    art='\n    <div class="hero-art wide"><div class="frame"><img src="../assets/photos/ironer.webp" width="960" height="720" fetchpriority="high" decoding="async" alt="სამრეწველო უთო სუფრებისა და თეთრეულისთვის"></div></div>') + f'''
+    art='\n    <div class="hero-art wide"><div class="frame"><img src="../assets/photos/restaurant-linen.webp" width="960" height="720" fetchpriority="high" decoding="async" alt="გარეცხილი და დაკეცილი რესტორნის სუფრები და ხელსახოცები"></div></div>') + f'''
 <section class="soft" aria-labelledby="r-items">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">რას ვრეცხავთ</p><h2 id="r-items">რესტორნის ტექსტილი</h2><p>რეცხვა და დაუთოება — ფასი 1 კგ-ზე ან შეთანხმებით.</p></div>
@@ -317,7 +318,8 @@ logi_faq, logi_faq_ld = faq([
 logistics_body = page_hero(
     'მიწოდება', 'წაღება და მიტანა', 'წაღება და მიტანა <em>თბილისის მასშტაბით</em>',
     'ყოველდღიურად ან თქვენი მოთხოვნით — უწყვეტი მიწოდება, უფასოდ.',
-    btn_wa(L_TEXT, 'გრაფიკის შეთანხმება') + BTN_CALL) + f'''
+    btn_wa(L_TEXT, 'გრაფიკის შეთანხმება') + BTN_CALL,
+    art='\n    <div class="hero-art wide"><div class="frame"><img src="../assets/photos/delivery-van.webp" width="960" height="720" fetchpriority="high" decoding="async" alt="მიტანის მანქანა სუფთა თეთრეულით ძველი თბილისის ქუჩაზე"></div></div>') + f'''
 <section class="soft" aria-labelledby="l-facts">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">მთავარი</p><h2 id="l-facts">როგორ მუშაობს მიწოდება</h2></div>
