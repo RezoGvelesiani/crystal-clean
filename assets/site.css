@@ -750,3 +750,13 @@ input,select,textarea{background:#fdfbf7}
 img.hero-deco{height:auto;opacity:.1}
 .mark img{width:auto;height:36px;display:block}
 @media (max-width:600px){.mark img{height:32px}}
+
+/* "we wash everything" strip under the service cards */
+.wash-all{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;padding:16px 20px;background:#fff;border:1px solid #e6e4da;border-radius:var(--r)}
+.wa-label{font-family:var(--serif);font-weight:700;color:var(--teal-dd);font-size:16px}
+.wash-all ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.wash-all li{font-size:14px;font-weight:600;color:var(--teal-dd);background:linear-gradient(145deg,#fff7e8,#e5f5f3);border:1px solid rgba(184,146,58,.3);padding:5px 12px;border-radius:999px}
+/* audience card on the organisations page */
+.aud-list{margin-top:14px;padding-top:0;border-top:0}
+.aud-list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.aud-list li:last-child{border-bottom:0}

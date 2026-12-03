@@ -49,6 +49,11 @@ ICONS = {
     'Plaid': '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9.5 4v16M14.5 4v16M4 9.5h16M4 14.5h16"/>',
     'Table runner': '<rect x="2" y="9" width="20" height="6" rx="1"/><path d="M5 15v3M8 15v3M16 15v3M19 15v3"/>',
     'napkin': '<path d="M5 5h14v14H5z"/><path d="M5 5l14 14M12 5v4"/>',
+    'dumbbell': '<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',
+    'school': '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c3 2 7 2 10 0v-5M21 9v6"/>',
+    'office': '<path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>',
+    'public': '<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18M3 18h18"/>',
+    'person': '<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
     'uniform': '<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/><path d="M12 5v6"/>',
     'van': '<path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><path d="M6 19a1.6 1.6 0 1 0 0-.01M17 19a1.6 1.6 0 1 0 0-.01"/>',
     'calendar': '<path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/>',
@@ -75,7 +80,7 @@ HEAD_LINKS = grab(r'<link rel="icon".*?rel="stylesheet">')
 def localise(block, pre='../'):
     """Point home-page links at the home page from a sub-page."""
     block = re.sub(r'(<a\b[^>]*?\shref=")#', rf'\g<1>{pre}#', block)
-    block = re.sub(r'href="(prices|logistics|hotels|restaurants)/"', rf'href="{pre}\1/"', block)
+    block = re.sub(r'href="(prices|logistics|hotels|restaurants|organizations)/"', rf'href="{pre}\1/"', block)
     block = block.replace('src="assets/', f'src="{pre}assets/')
     return block.replace('href="assets/', f'href="{pre}assets/').replace('href="favicon', f'href="{pre}favicon')
 
@@ -276,8 +281,8 @@ prices_body = page_hero(
 </section>
 <section id="guest" aria-labelledby="guest-title">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">სასტუმროს სტუმრებისთვის · ფასი ცალზე</p><h2 id="guest-title">სტუმრის ტანსაცმელი</h2>
-      <p>სტუმრის ტანსაცმლის რეცხვა და დაუთოება — ფასი ცალზე.</p></div>
+    <div class="head reveal"><p class="eyebrow">სტუმრებისა და კერძო პირებისთვის · ფასი ცალზე</p><h2 id="guest-title">ტანსაცმელი და ფორმები</h2>
+      <p>სასტუმროს სტუმრების, კერძო პირებისა და ორგანიზაციების ტანსაცმლის რეცხვა და დაუთოება — ფასი ცალზე.</p></div>
     <div class="ptable-grid">{''.join(f'<div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th scope="col">დასახელება</th><th scope="col" class="num">რეცხვა</th><th scope="col" class="num">დაუთოება</th></tr></thead><tbody>{half}</tbody></table></div>' for half in guest_halves)}</div>
     <p class="fine-note reveal">ფასები მითითებულია ლარში. რეგულარული და დიდი მოცულობისას — ინდივიდუალური პირობები.</p>
   </div>
@@ -406,10 +411,62 @@ logistics_body = page_hero(
 </section>
 {cta_band('შევათანხმოთ გრაფიკი?', 'მოგვწერეთ მისამართი და სასურველი სიხშირე.', L_TEXT)}'''
 
+O_TEXT = 'გამარჯობა! მაინტერესებს ორგანიზაციის ტექსტილის/ფორმების რეცხვა.'
+BY_EN_G = {g['en']: g for g in GUEST}
+def table_rows(items):
+    return [f'<tr><td><b>{esc(g["ka"])}</b><small>{esc(g["en"])}</small></td><td class="num" data-label="რეცხვა">{money(g["wash"])} ₾</td>'
+            f'<td class="num" data-label="დაუთოება">{money(g["iron"]) + " ₾" if g["iron"] not in (None, "") else "—"}</td></tr>' for g in items]
+_uni = table_rows([BY_EN_G[k] for k in ['Suit', 'Jacket', 'Trousers', 'Waistcoat', 'Shirt', 'T-shirt', 'Sweater', 'Overcoat']])
+_th = '<thead><tr><th scope="col">დასახელება</th><th scope="col" class="num">რეცხვა</th><th scope="col" class="num">დაუთოება</th></tr></thead>'
+uni_tables = ''.join(f'<div class="ptable-wrap reveal"><table class="ptable">{_th}<tbody>{"".join(h)}</tbody></table></div>' for h in (_uni[:4], _uni[4:]))
+AUD = [('dumbbell', 'ფიტნეს ცენტრები და სპა'), ('school', 'სკოლები და საბავშვო ბაღები'), ('dumbbell', 'სპორტული სკოლები'),
+       ('office', 'ოფისები და კომპანიები'), ('public', 'საჯარო დაწესებულებები'), ('person', 'კერძო პირები')]
+aud_card = ('<div class="price-card aud-card reveal"><p class="pc-label">ვის ვემსახურებით</p><ul class="pc-list aud-list">'
+            + ''.join(f'<li>{icon(k)}{t}</li>' for k, t in AUD) + '</ul></div>')
+org_faq, org_faq_ld = faq([
+    ('ვის ემსახურებით?', 'ფიტნეს ცენტრებს, სპა-ცენტრებს, სკოლებს, საბავშვო ბაღებს, სპორტულ სკოლებს, ოფისებს, საჯარო დაწესებულებებსა და კერძო პირებს.'),
+    ('მუშაობთ ხელშეკრულებით და ინვოისით?', 'დიახ — ორგანიზაციებთან, მათ შორის საჯარო დაწესებულებებთან, ვმუშაობთ ხელშეკრულებითა და ინვოისით.'),
+    ('რა ღირს?', 'პირსახოცები, ფარდები, საბნები — ფასი 1 კგ-ზე; ფორმები და ტანსაცმელი — ფასი ცალზე. ყველა ფასი — <a href="../prices/">ფასების გვერდზე</a>.'),
+    ('რა სიხშირით მოგაქვთ?', 'თბილისის მასშტაბით — ყოველდღიურად ან თქვენი მოთხოვნით. წაღება და მიტანა უფასოა.'),
+])
+organizations_body = page_hero(
+    'ორგანიზაციები', 'ორგანიზაციებისთვის', 'ორგანიზაციების ტექსტილისა და <em>ფორმების</em> რეცხვა',
+    'ფიტნეს ცენტრები, სკოლები, საბავშვო ბაღები, ოფისები და საჯარო დაწესებულებები — პირსახოცები, ფარდები, საბნები და ფორმები. ხელშეკრულებით და ინვოისით.',
+    btn_wa(O_TEXT) + '<a class="btn btn-line" href="../prices/">ფასები</a>',
+    ['ხელშეკრულება და ინვოისი', 'უფასო მიტანა', 'ფორმები ცალზე'],
+    aud_card) + f'''
+<section class="soft" aria-labelledby="o-items">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">ტექსტილი · ფასი 1 კგ-ზე</p><h2 id="o-items">პირსახოცები, ფარდები, საბნები</h2><p>რეცხვა და დაუთოება ერთ ფასში — ფიტნესის, სკოლისა და ოფისის ტექსტილი.</p></div>
+    <ul class="ptiles ptiles-6">{''.join(price_tile(BY_EN[k]) for k in ['Towels', 'Bathrobe', 'Curtains (thick)', 'Curtains (thin)', 'Blanket', 'Plaid'])}</ul>
+  </div>
+</section>
+<section aria-labelledby="o-uni">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">ფორმები და ტანსაცმელი · ფასი ცალზე</p><h2 id="o-uni">სამუშაო და სასკოლო ფორმები</h2><p>პიჯაკები, შარვლები, პერანგები, ჟილეტები — რეცხვა და დაუთოება ცალობით. სრული სია — <a href="../prices/#guest">ფასების გვერდზე</a>.</p></div>
+    <div class="ptable-grid">{uni_tables}</div>
+  </div>
+</section>
+<section class="soft" aria-labelledby="o-how">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">როგორ ვმუშაობთ</p><h2 id="o-how">ორგანიზაციასთან თანამშრომლობა</h2><p>ხელშეკრულება, გრაფიკი და ინვოისი — ყველაფერი გამჭვირვალედ.</p></div>
+    {steps([('ხელშეკრულება', 'ვთანხმდებით მოცულობაზე, ფასზე და გრაფიკზე.'), ('წაღება', 'ტექსტილსა და ფორმებს ვიღებთ თქვენი ობიექტიდან — უფასოდ.'),
+            ('რეცხვა და დაუთოება', 'ECOLAB-ის საშუალებები, დაკეცვა და მარკირება.'), ('ჩაბარება და ინვოისი', 'ერთად ვითვლით, ინვოისს ვაგზავნით შეთანხმებით.')])}
+  </div>
+</section>
+<section aria-labelledby="o-faq">
+  <div class="wrap faq-layout">
+    <div class="head reveal"><p class="eyebrow">კითხვები</p><h2 id="o-faq">ხშირი კითხვები</h2><p>ვერ იპოვეთ პასუხი? <a href="tel:+995500500256">დაგვირეკეთ</a>.</p></div>
+    {org_faq}
+  </div>
+</section>
+{cta_band('მოგამზადოთ შეთავაზება?', 'მოგვწერეთ ორგანიზაციის ტიპი და სავარაუდო მოცულობა.', O_TEXT)}'''
+
 PAGES = [
     ('prices', 'ფასები — თეთრეულის რეცხვა და დაუთოება | Crystal Clean', 'სამრეცხაოს ფასები 2026: თეთრეული, პირსახოცები, ხალათები — 3.00 ₾/კგ. სტუმრის ტანსაცმელი — ფასი ცალზე. უფასო წაღება-მიტანა თბილისში.', prices_body, prices_schema),
     ('hotels', 'სასტუმროს თეთრეულის რეცხვა თბილისში | Crystal Clean', 'სასტუმროს თეთრეულის, პირსახოცებისა და ხალათების რეცხვა თბილისში. ყოველდღიური მიწოდება, ECOLAB, 3.00 ₾/კგ.', hotels_body, hotel_faq_ld),
     ('restaurants', 'რესტორნის სუფრებისა და ხელსახოცების რეცხვა | Crystal Clean', 'რესტორნის სუფრების, ხელსახოცებისა და ფორმების რეცხვა თბილისში. ცხიმიანი ლაქები, უფასო მიტანა. სუფრა — 5.50 ₾/კგ.', restaurants_body, resto_faq_ld),
+    ('organizations', 'ტექსტილისა და ფორმების რეცხვა ორგანიზაციებისთვის | Crystal Clean', 'პირსახოცების, ფარდების, საბნებისა და ფორმების რეცხვა ფიტნეს ცენტრების, სკოლების, ბაღების, ოფისებისა და საჯარო დაწესებულებებისთვის თბილისში.', organizations_body, org_faq_ld),
     ('logistics', 'წაღება და მიტანა თბილისში — უფასოდ | Crystal Clean', 'თეთრეულის წაღება და მიტანა თბილისის მასშტაბით: ყოველდღიურად ან მოთხოვნით, უწყვეტი მიწოდება, უფასოდ.', logistics_body, logi_faq_ld),
 ]
 for slug, title, desc, body, schema in PAGES:
