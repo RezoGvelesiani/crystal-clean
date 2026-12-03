@@ -370,13 +370,70 @@ restaurants_body = page_hero(
 
 # ---------------------------------------------------------------- 5. /logistics/
 L_TEXT = 'გამარჯობა! მაინტერესებს წაღება-მიტანის გრაფიკი.'
-ROUTE = '''<div class="route reveal" aria-hidden="true"><svg viewBox="0 0 640 220">
-  <path class="route-line" d="M90 150 C 200 40, 440 40, 550 150"/>
-  <path class="route-back" d="M550 170 C 440 250, 200 250, 90 170"/>
-  <g transform="translate(40 96)"><rect width="100" height="100" rx="14" fill="#fff" stroke="#b8d9d4" stroke-width="2"/><rect x="2" y="-11" width="96" height="22" rx="6" fill="#237a74"/><text x="50" y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">თქვენი ობიექტი</text><g fill="#c4ebe6"><rect x="16" y="24" width="16" height="16" rx="3"/><rect x="42" y="24" width="16" height="16" rx="3"/><rect x="68" y="24" width="16" height="16" rx="3"/><rect x="16" y="50" width="16" height="16" rx="3"/><rect x="68" y="50" width="16" height="16" rx="3"/></g><rect x="40" y="70" width="20" height="30" rx="2" fill="#237a74"/></g>
-  <g transform="translate(500 96)"><rect width="100" height="100" rx="14" fill="#fff" stroke="#b8d9d4" stroke-width="2"/><use href="#cc-emblem" x="20" y="14" width="60" height="60"/><text x="50" y="90" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e5a">სამრეცხაო</text></g>
-  <g class="route-van"><rect x="-26" y="-14" width="34" height="22" rx="4" fill="#237a74"/><path d="M8 -8h8l7 8v8H8z" fill="#237a74"/><circle cx="-16" cy="10" r="5" fill="#0e3b39"/><circle cx="14" cy="10" r="5" fill="#0e3b39"/><circle cx="-16" cy="10" r="2" fill="#e3c264"/><circle cx="14" cy="10" r="2" fill="#e3c264"/></g>
-</svg></div>'''
+ROUTE = '''<figure class="route reveal" aria-label="თეთრეულის ციკლი: წაღება თქვენი ობიექტიდან, რეცხვა სამრეცხაოში, სუფთა თეთრეულის დაბრუნება — ყოველდღიურად, უფასოდ">
+<svg class="rt-h" viewBox="0 0 960 330" aria-hidden="true">
+  <defs>
+    <linearGradient id="rt-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a8a84"/><stop offset="1" stop-color="#1b5e5a"/></linearGradient>
+    <linearGradient id="rt-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d48a"/><stop offset="1" stop-color="#c79b3c"/></linearGradient>
+  </defs>
+  <!-- loop track -->
+  <path d="M175 95 H785 A70 70 0 0 1 785 235 H175 A70 70 0 0 1 175 95 Z" fill="none" stroke="#e5f5f3" stroke-width="46"/>
+  <path class="rt-dash" d="M175 95 H785" fill="none" stroke="#2a8a84" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+  <path class="rt-dash rt-back" d="M785 235 H175" fill="none" stroke="#c79b3c" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+  <path d="M770 83l18 12-18 12" fill="none" stroke="#2a8a84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M190 223l-18 12 18 12" fill="none" stroke="#c79b3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- lane labels -->
+  <g font-weight="700" text-anchor="middle">
+    <rect x="365" y="28" width="230" height="34" rx="17" fill="url(#rt-teal)"/><text x="480" y="51" font-size="15" fill="#fff">წაღება · ყოველდღიურად</text>
+    <rect x="345" y="270" width="270" height="34" rx="17" fill="url(#rt-gold)"/><text x="480" y="293" font-size="15" fill="#2a1f05">სუფთა და შეფუთული · უფასოდ</text>
+  </g>
+  <!-- vans -->
+  <g class="rt-van rt-go"><rect x="-34" y="-18" width="44" height="28" rx="6" fill="url(#rt-teal)"/><path d="M10 -10h11l10 11v9H10z" fill="url(#rt-teal)"/><path d="M14 -6h6l7 7h-13z" fill="#d7f0ec"/><circle cx="-20" cy="12" r="6.5" fill="#0e3b39"/><circle cx="20" cy="12" r="6.5" fill="#0e3b39"/><circle cx="-20" cy="12" r="2.5" fill="#e3c264"/><circle cx="20" cy="12" r="2.5" fill="#e3c264"/></g>
+  <g class="rt-van rt-ret"><g transform="scale(-1,1)"><rect x="-34" y="-18" width="44" height="28" rx="6" fill="#c79b3c"/><path d="M10 -10h11l10 11v9H10z" fill="#c79b3c"/><path d="M14 -6h6l7 7h-13z" fill="#d7f0ec"/><circle cx="-20" cy="12" r="6.5" fill="#0e3b39"/><circle cx="20" cy="12" r="6.5" fill="#0e3b39"/><circle cx="-20" cy="12" r="2.5" fill="#e3c264"/><circle cx="20" cy="12" r="2.5" fill="#e3c264"/></g></g>
+  <!-- client -->
+  <g transform="translate(105 165)">
+    <circle r="86" fill="#fff" stroke="url(#rt-teal)" stroke-width="6"/>
+    <g transform="translate(-34 -58)"><rect width="68" height="74" rx="8" fill="#e5f5f3" stroke="#2a8a84" stroke-width="3"/><g fill="#9fd3cc"><rect x="10" y="12" width="12" height="12" rx="2"/><rect x="28" y="12" width="12" height="12" rx="2"/><rect x="46" y="12" width="12" height="12" rx="2"/><rect x="10" y="32" width="12" height="12" rx="2"/><rect x="46" y="32" width="12" height="12" rx="2"/></g><rect x="26" y="50" width="16" height="24" rx="2" fill="#2a8a84"/></g>
+    <text y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#0e3b39"><tspan x="0">თქვენი</tspan><tspan x="0" dy="19">ობიექტი</tspan></text>
+  </g>
+  <!-- laundry -->
+  <g transform="translate(855 165)">
+    <circle r="86" fill="#fff" stroke="url(#rt-gold)" stroke-width="6"/>
+    <use href="#cc-emblem" x="-30" y="-62" width="60" height="86"/>
+    <text y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#0e3b39">სამრეცხაო</text>
+  </g>
+  <!-- what happens in the laundry -->
+  <g font-size="14" font-weight="600" fill="#1b5e5a" text-anchor="middle">
+    <text x="480" y="140">რეცხვა · გაშრობა · დაუთოება</text>
+    <text x="480" y="200">დაკეცვა · მარკირება · შეფუთვა</text>
+  </g>
+</svg>
+<svg class="rt-v" viewBox="0 0 360 640" aria-hidden="true">
+  <path d="M95 175 V465 M265 465 V175" stroke="#e5f5f3" stroke-width="44" stroke-linecap="round"/>
+  <path class="rt-dash" d="M95 180 V455" stroke="#2a8a84" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+  <path class="rt-dash rt-back" d="M265 455 V180" stroke="#c79b3c" stroke-width="3" stroke-dasharray="10 12" stroke-linecap="round"/>
+  <path d="M83 440l12 18 12-18" fill="none" stroke="#2a8a84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M253 195l12-18 12 18" fill="none" stroke="#c79b3c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-weight="700" text-anchor="middle">
+    <rect x="25" y="300" width="140" height="30" rx="15" fill="#237a74"/><text x="95" y="320" font-size="14" fill="#fff">წაღება</text>
+    <rect x="185" y="300" width="160" height="30" rx="15" fill="#e3c264"/><text x="265" y="320" font-size="14" fill="#2a1f05">სუფთა · უფასოდ</text>
+  </g>
+  <g transform="translate(180 90)">
+    <circle r="78" fill="#fff" stroke="#2a8a84" stroke-width="6"/>
+    <g transform="translate(-30 -54)"><rect width="60" height="64" rx="7" fill="#e5f5f3" stroke="#2a8a84" stroke-width="3"/><g fill="#9fd3cc"><rect x="9" y="10" width="11" height="11" rx="2"/><rect x="25" y="10" width="11" height="11" rx="2"/><rect x="41" y="10" width="11" height="11" rx="2"/><rect x="9" y="28" width="11" height="11" rx="2"/><rect x="41" y="28" width="11" height="11" rx="2"/></g><rect x="23" y="43" width="14" height="21" rx="2" fill="#2a8a84"/></g>
+    <text y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#0e3b39"><tspan x="0">თქვენი</tspan><tspan x="0" dy="17">ობიექტი</tspan></text>
+  </g>
+  <g transform="translate(180 550)">
+    <circle r="78" fill="#fff" stroke="#d4a94a" stroke-width="6"/>
+    <use href="#cc-emblem" x="-26" y="-60" width="52" height="74"/>
+    <text y="40" text-anchor="middle" font-size="15" font-weight="700" fill="#0e3b39">სამრეცხაო</text>
+  </g>
+  <g font-size="13" font-weight="600" fill="#1b5e5a" text-anchor="middle">
+    <text x="180" y="235">რეცხვა</text><text x="180" y="258">გაშრობა</text><text x="180" y="281">დაუთოება</text>
+    <text x="180" y="365">დაკეცვა</text><text x="180" y="388">მარკირება</text><text x="180" y="411">შეფუთვა</text>
+  </g>
+</svg>
+</figure>'''
 logi_faq, logi_faq_ld = faq([
     ('რომელ რაიონებს ემსახურებით?', 'თბილისის მასშტაბით.'),
     ('რა სიხშირით მოდიხართ?', 'სასტუმროებს — ყოველდღიურად ან კლიენტის მოთხოვნის შესაბამისად. მიწოდება უწყვეტია.'),

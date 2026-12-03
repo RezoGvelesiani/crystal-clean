@@ -760,3 +760,21 @@ img.hero-deco{height:auto;opacity:.1}
 .aud-list{margin-top:14px;padding-top:0;border-top:0}
 .aud-list li{padding:10px 0;border-bottom:1px solid var(--line)}
 .aud-list li:last-child{border-bottom:0}
+
+/* delivery loop infographic */
+.route{margin:0;background:linear-gradient(180deg,#fff,#fffaf1);border:1px solid #e6e4da;border-radius:var(--r);padding:20px 16px;box-shadow:var(--shadow)}
+.route svg{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible}
+.rt-van{offset-rotate:0deg;animation:rt-move 6s linear infinite}
+.rt-go{offset-path:path("M190 95 H770")}
+.rt-ret{offset-path:path("M770 235 H190");animation-delay:-3s}
+@keyframes rt-move{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.rt-dash{animation:rt-flow 1.2s linear infinite}
+.rt-back{animation-direction:reverse}
+@keyframes rt-flow{to{stroke-dashoffset:-22}}
+@media (max-width:600px){.route{padding:12px 6px}}
+@media (prefers-reduced-motion:reduce){.rt-van,.rt-dash{animation:none}.rt-go{offset-distance:40%}.rt-ret{offset-distance:40%}}
+.rt-go-v{offset-path:path("M95 185 V450");offset-rotate:auto}
+.rt-ret-v{offset-path:path("M265 450 V185");offset-rotate:auto;animation-delay:-3s}
+.route .rt-v{display:none}
+@media (max-width:600px){.route .rt-h{display:none}.route .rt-v{display:block;max-width:360px;margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.rt-go-v,.rt-ret-v{offset-distance:40%}}
