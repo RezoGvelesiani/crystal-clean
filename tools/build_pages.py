@@ -76,6 +76,7 @@ def localise(block, pre='../'):
     """Point home-page links at the home page from a sub-page."""
     block = re.sub(r'(<a\b[^>]*?\shref=")#', rf'\g<1>{pre}#', block)
     block = re.sub(r'href="(prices|logistics|hotels|restaurants)/"', rf'href="{pre}\1/"', block)
+    block = block.replace('src="assets/', f'src="{pre}assets/')
     return block.replace('href="assets/', f'href="{pre}assets/').replace('href="favicon', f'href="{pre}favicon')
 
 def page(slug, title, desc, body, current, schema=None):
@@ -104,7 +105,7 @@ def page(slug, title, desc, body, current, schema=None):
 {ld}<link rel="stylesheet" href="../assets/site.css?v={V}">
 </head>
 <body id="top" class="sub">
-{SPRITE}<a class="skip" href="#main">გადასვლა შინაარსზე</a>
+{localise(SPRITE)}<a class="skip" href="#main">გადასვლა შინაარსზე</a>
 
 {header}
 
