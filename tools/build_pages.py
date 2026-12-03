@@ -5,9 +5,13 @@ Prices are read from the workbook, never typed here, so a new workbook + one run
 """
 import html, json, re, urllib.parse
 from pathlib import Path
-import openpyxl
+import openpyxl, hashlib
 
 ROOT = Path(__file__).resolve().parent.parent
+V = hashlib.sha1((ROOT / 'assets/site.css').read_bytes() + (ROOT / 'assets/site.js').read_bytes()).hexdigest()[:8]
+def stamp(html):
+    """Version the shared CSS/JS so browsers never pair new HTML with an old cached stylesheet."""
+    return re.sub(r'(assets/site\.(?:css|js))(?:\?v=\w+)?', rf'\1?v={V}', html)
 WA = 'https://wa.me/995500500256?text='
 def wa(text): return WA + urllib.parse.quote(text)
 def esc(t): return html.escape(str(t), quote=True)
@@ -97,7 +101,7 @@ def page(slug, title, desc, body, current, schema=None):
 <meta name="twitter:card" content="summary_large_image">
 {localise(HEAD_LINKS)}
 <script>document.documentElement.className+=" js"</script>
-{ld}<link rel="stylesheet" href="../assets/site.css">
+{ld}<link rel="stylesheet" href="../assets/site.css?v={V}">
 </head>
 <body id="top" class="sub">
 {SPRITE}<a class="skip" href="#main">გადასვლა შინაარსზე</a>
@@ -111,24 +115,40 @@ def page(slug, title, desc, body, current, schema=None):
 {localise(FOOTER)}
 
 {CALLBAR}
-<script src="../assets/site.js" defer></script>
+<script src="../assets/site.js?v={V}" defer></script>
 </body>
 </html>
 '''
 
+HEAD_RE = re.compile(r'<div class="head reveal">\s*<p class="eyebrow">(.*?)</p>\s*<h2 id="([^"]+)">(.*?)</h2>\s*<p>(.*?)</p>\s*</div>', re.S)
+def split_heads(html):
+    def sub(m):
+        if 'faq' in m.group(2): return m.group(0)
+        return (f'<div class="head head-split reveal"><div><p class="eyebrow">{m.group(1)}</p>'
+                f'<h2 id="{m.group(2)}">{m.group(3)}</h2></div><p>{m.group(4)}</p></div>')
+    return HEAD_RE.sub(sub, html)
+
 def crumbs(name):
     return f'<nav class="crumbs" aria-label="ნავიგაციის ზოლი"><a href="../">მთავარი</a><span aria-hidden="true">›</span><span aria-current="page">{name}</span></nav>'
 
-def page_hero(name, eyebrow, h1, lead, buttons, art=''):
+def photo(name, alt, eager=False):
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img src="../assets/photos/{name}.webp" srcset="../assets/photos/{name}-sm.webp 560w, ../assets/photos/{name}.webp 1040w" '
+            f'sizes="(max-width:600px) 92vw, 520px" width="1040" height="780" {load} alt="{esc(alt)}">')
+
+def page_hero(name, eyebrow, h1, lead, buttons, chips, art):
+    chip_li = ''.join(f'<li>{c}</li>' for c in chips)
     return f'''<section class="hero sub-hero" aria-labelledby="page-title">
-  <div class="wrap {'hero-grid' if art else 'sub-hero-grid'}">
-    <div>
+  <div class="wrap sub-grid">
+    <div class="sub-copy">
       {crumbs(name)}
       <p class="eyebrow">{eyebrow}</p>
       <h1 id="page-title">{h1}</h1>
       <p class="lead">{lead}</p>
       <div class="cta">{buttons}</div>
-    </div>{art}
+      <ul class="chips" aria-label="მთავარი">{chip_li}</ul>
+    </div>
+    <div class="sub-art">{art}</div>
   </div>
 </section>'''
 
@@ -158,7 +178,7 @@ def cta_band(title, text, wa_text):
   </div>
 </section>'''
 
-def price_tile(item, unit='1 კგ', big=False):
+def price_tile(item, unit='/ კგ', big=False):
     cls = 'ptile big' if big else 'ptile'
     return (f'<li class="{cls} reveal"><span class="pt-ic">{icon(item["en"])}</span>'
             f'<span class="pt-name"><b>{esc(item["ka"])}</b><small>{esc(item["en"])}</small></span>'
@@ -193,19 +213,28 @@ home_faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': 
 faq_tag = '<script type="application/ld+json" id="faq-ld">' + json.dumps(home_faq, ensure_ascii=False) + '</script>'
 home = re.sub(r'<script type="application/ld\+json" id="faq-ld">.*?</script>\n?', '', home, flags=re.S)
 home = home.replace('<link rel="stylesheet" href="assets/site.css">', faq_tag + '\n<link rel="stylesheet" href="assets/site.css">', 1)
-(ROOT / 'index.html').write_text(home, encoding='utf8')
+(ROOT / 'index.html').write_text(stamp(split_heads(home)), encoding='utf8')
 
 # ---------------------------------------------------------------- 2. /prices/
 rest = [i for i in LINEN if i['en'] not in TOP3]
-guest_rows = ''.join(
+guest_row_list = [
     f'<tr><td><b>{esc(g["ka"])}</b><small>{esc(g["en"])}</small></td>'
     f'<td class="num" data-label="რეცხვა">{money(g["wash"])} ₾</td>'
     f'<td class="num" data-label="დაუთოება">{money(g["iron"]) + " ₾" if g["iron"] not in (None, "") else "—"}</td></tr>'
-    for g in GUEST)
+    for g in GUEST]
+_mid = (len(guest_row_list) + 1) // 2
+guest_halves = [''.join(guest_row_list[:_mid]), ''.join(guest_row_list[_mid:])]
 prices_body = page_hero(
     'ფასები', 'ფასები 2026', 'სამრეცხაოს ფასები', 'რეცხვა და დაუთოება — ფასი 1 კგ-ზე ბიზნესისთვის და ცალზე სტუმრის ტანსაცმლისთვის. წაღება და მიტანა თბილისში — უფასოდ.',
     '<a class="btn btn-gold" href="../assets/docs/Crystal-Clean-Price-List-2026.pdf" download>ფასების სია (PDF)</a>'
-    + btn_wa('გამარჯობა! ფასებთან დაკავშირებით მაქვს კითხვა.', 'კითხვა WhatsApp-ზე', 'btn btn-line')) + f'''
+    + btn_wa('გამარჯობა! ფასებთან დაკავშირებით მაქვს კითხვა.', 'კითხვა WhatsApp-ზე', 'btn btn-line'),
+    ['უფასო მიტანა', 'ECOLAB', 'ფასი 1 კგ-ზე'],
+    f'''<div class="price-card reveal">
+      <p class="pc-label">საწოლის თეთრეული · პირსახოცები · ხალათები</p>
+      <p class="pc-price"><b>{money(BY_EN['Linens']['price'])} ₾</b><span>/ კგ</span></p>
+      <p class="pc-sub">რეცხვა და დაუთოება ერთ ფასში</p>
+      <ul class="pc-list"><li>{icon('van')}უფასო წაღება-მიტანა</li><li>{icon('drop')}ECOLAB-ის საშუალებები</li><li>{icon('box')}მარკირებული შეფუთვა</li></ul>
+    </div>''') + f'''
 <section class="soft" aria-labelledby="biz-title">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">ბიზნესისთვის · ფასი 1 კგ-ზე</p><h2 id="biz-title">თეთრეული და ტექსტილი</h2>
@@ -219,7 +248,7 @@ prices_body = page_hero(
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">სასტუმროს სტუმრებისთვის · ფასი ცალზე</p><h2 id="guest-title">სტუმრის ტანსაცმელი</h2>
       <p>სტუმრის ტანსაცმლის რეცხვა და დაუთოება — ფასი ცალზე.</p></div>
-    <div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th scope="col">დასახელება</th><th scope="col" class="num">რეცხვა</th><th scope="col" class="num">დაუთოება</th></tr></thead><tbody>{guest_rows}</tbody></table></div>
+    <div class="ptable-grid">{''.join(f'<div class="ptable-wrap reveal"><table class="ptable"><thead><tr><th scope="col">დასახელება</th><th scope="col" class="num">რეცხვა</th><th scope="col" class="num">დაუთოება</th></tr></thead><tbody>{half}</tbody></table></div>' for half in guest_halves)}</div>
     <p class="fine-note reveal">ფასები მითითებულია ლარში. რეგულარული და დიდი მოცულობისას — ინდივიდუალური პირობები.</p>
   </div>
 </section>
@@ -241,17 +270,20 @@ hotels_body = page_hero(
     'სასტუმროები', 'სასტუმროებისთვის', 'სასტუმროს თეთრეულის რეცხვა <em>თბილისში</em>',
     'ყოველდღიური მიწოდება ან თქვენი მოთხოვნით — თბილისის მასშტაბით. რეცხვა ECOLAB-ის საშუალებებით, დაუთოება და მარკირებული შეფუთვა.',
     btn_wa(H_TEXT) + '<a class="btn btn-line" href="../prices/">ფასები</a>',
-    art='\n    <div class="hero-art"><div class="frame"><img src="../assets/photos/team-hero.webp" width="959" height="1199" fetchpriority="high" decoding="async" alt="Crystal Clean-ის თანამშრომელი სასტუმროს თეთრეულს სარეცხ მანქანაში ტვირთავს"></div></div>') + f'''
+    ['ყოველდღიურად', 'უფასო მიტანა', '3.00 ₾ / კგ'],
+    '<div class="frame">' + photo('team', 'Crystal Clean-ის თანამშრომელი სასტუმროს თეთრეულს სარეცხ მანქანაში ტვირთავს', True) + '</div>') + f'''
 <section class="soft" aria-labelledby="h-items">
   <div class="wrap">
-    <div class="split-head reveal"><div class="head"><p class="eyebrow">რას ვრეცხავთ</p><h2 id="h-items">სასტუმროს მთელი ტექსტილი</h2><p>ფასი 1 კგ-ზე, რეცხვა და დაუთოება ერთად. ზეწრები, ბალიშის პირები და პირსახოცები — დაკეცილი და შეფუთული.</p></div>
-      <img class="split-img" src="../assets/photos/hotel-linen.webp" srcset="../assets/photos/hotel-linen-sm.webp 560w, ../assets/photos/hotel-linen.webp 960w" sizes="(max-width:600px) 92vw, 460px" width="960" height="720" loading="lazy" decoding="async" alt="დაკეცილი თეთრი ზეწრები, ბალიშის პირი და პირსახოცები"></div>
-    <ul class="ptiles ptiles-6">{''.join(price_tile(i) for i in hotel_items)}</ul>
+    <div class="head reveal"><p class="eyebrow">რას ვრეცხავთ</p><h2 id="h-items">სასტუმროს მთელი ტექსტილი</h2><p>ფასი 1 კგ-ზე — რეცხვა და დაუთოება ერთად. ზეწრები, ბალიშის პირები და პირსახოცები ბრუნდება დაკეცილი და შეფუთული.</p></div>
+    <div class="items-split">
+      <figure class="items-photo reveal">{photo('hotel-linen', 'დაკეცილი თეთრი ზეწრები, ბალიშის პირი და პირსახოცები')}</figure>
+      <ul class="ptiles ptiles-2">{''.join(price_tile(i) for i in hotel_items)}</ul>
+    </div>
   </div>
 </section>
 <section aria-labelledby="h-how">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">როგორ ვმუშაობთ</p><h2 id="h-how">სასტუმროსთან თანამშრომლობა</h2></div>
+    <div class="head reveal"><p class="eyebrow">როგორ ვმუშაობთ</p><h2 id="h-how">სასტუმროსთან თანამშრომლობა</h2><p>ოთხი ნაბიჯი — შეთანხმებიდან ჩაბარებამდე.</p></div>
     {steps([('გრაფიკი', 'ვთანხმდებით სიხშირეზე: ყოველდღიურად ან თქვენი მოთხოვნით.'), ('წაღება', 'თეთრეულს ვიღებთ თქვენი ობიექტიდან — უფასოდ.'),
             ('რეცხვა და დაუთოება', 'ECOLAB-ის საშუალებები, სამრეწველო უთო, დაკეცვა.'), ('ჩაბარება', 'მარკირებული შეფუთვა, ერთად ვითვლით.')])}
   </div>
@@ -267,8 +299,8 @@ hotels_body = page_hero(
 # ---------------------------------------------------------------- 4. /restaurants/
 R_TEXT = 'გამარჯობა! მაინტერესებს რესტორნის სუფრებისა და ხელსახოცების რეცხვა.'
 resto_tiles = (price_tile(BY_EN['Tablecloth']) + price_tile(BY_EN['Table runner'])
-    + f'<li class="ptile reveal"><span class="pt-ic">{icon("napkin")}</span><span class="pt-name"><b>ხელსახოცები</b><small>Napkins</small></span><span class="pt-price"><b class="ask">შეთანხმებით</b><small>ფასი</small></span></li>'
-    + f'<li class="ptile reveal"><span class="pt-ic">{icon("uniform")}</span><span class="pt-name"><b>სამზარეულოს ფორმები</b><small>Kitchen uniforms</small></span><span class="pt-price"><b class="ask">შეთანხმებით</b><small>ფასი</small></span></li>')
+    + f'<li class="ptile reveal"><span class="pt-ic">{icon("napkin")}</span><span class="pt-name"><b>ხელსახოცები</b><small>Napkins</small></span><span class="pt-price"><b class="ask">შეთანხმებით</b></span></li>'
+    + f'<li class="ptile reveal"><span class="pt-ic">{icon("uniform")}</span><span class="pt-name"><b>სამზარეულოს ფორმები</b><small>Kitchen uniforms</small></span><span class="pt-price"><b class="ask">შეთანხმებით</b></span></li>')
 resto_faq, resto_faq_ld = faq([
     ('ცხიმიან ლაქებს აშორებთ?', 'ცხიმიანი და ზეთოვანი ჭუჭყისთვის ვიყენებთ ECOLAB Booster Plus-ს, პროცესს კი ქსოვილისა და ლაქის მიხედვით ვარჩევთ. შედეგი დამოკიდებულია ლაქის ასაკსა და ქსოვილის მდგომარეობაზე.'),
     ('რა სიხშირით მოგაქვთ?', 'თბილისის მასშტაბით — ყოველდღიურად ან თქვენი მოთხოვნით. წაღება და მიტანა უფასოა.'),
@@ -278,7 +310,8 @@ restaurants_body = page_hero(
     'რესტორნები', 'რესტორნებისთვის', 'რესტორნის სუფრებისა და ხელსახოცების რეცხვა',
     'სუფრები, ხელსახოცები და სამზარეულოს ფორმები — ცხიმიანი ლაქების სწორი დამუშავებით. მიწოდება თბილისის მასშტაბით, უფასოდ.',
     btn_wa(R_TEXT) + '<a class="btn btn-line" href="../prices/">ფასები</a>',
-    art='\n    <div class="hero-art wide"><div class="frame"><img src="../assets/photos/restaurant-linen.webp" width="960" height="720" fetchpriority="high" decoding="async" alt="გარეცხილი და დაკეცილი რესტორნის სუფრები და ხელსახოცები"></div></div>') + f'''
+    ['ცხიმიანი ლაქები', 'უფასო მიტანა', '5.50 ₾ / კგ'],
+    '<div class="frame">' + photo('restaurant-linen', 'გარეცხილი და დაკეცილი რესტორნის სუფრები და ხელსახოცები', True) + '</div>') + f'''
 <section class="soft" aria-labelledby="r-items">
   <div class="wrap">
     <div class="head reveal"><p class="eyebrow">რას ვრეცხავთ</p><h2 id="r-items">რესტორნის ტექსტილი</h2><p>რეცხვა და დაუთოება — ფასი 1 კგ-ზე ან შეთანხმებით.</p></div>
@@ -287,7 +320,7 @@ restaurants_body = page_hero(
 </section>
 <section aria-labelledby="r-how">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">როგორ ვმუშაობთ</p><h2 id="r-how">რესტორანთან თანამშრომლობა</h2></div>
+    <div class="head reveal"><p class="eyebrow">როგორ ვმუშაობთ</p><h2 id="r-how">რესტორანთან თანამშრომლობა</h2><p>თქვენი სერვისის რიტმზე მორგებული გრაფიკით.</p></div>
     {steps([('გრაფიკი', 'ვთანხმდებით სიხშირეზე — თქვენი სერვისის რიტმით.'), ('წაღება', 'სუფრებს და ხელსახოცებს ვიღებთ უფასოდ.'),
             ('ლაქები და რეცხვა', 'ცხიმიანი ლაქები — ECOLAB Booster Plus, შემდეგ დაუთოება.'), ('ჩაბარება', 'დაკეცილი, მარკირებული შეფუთვით.')])}
   </div>
@@ -319,17 +352,18 @@ logistics_body = page_hero(
     'მიწოდება', 'წაღება და მიტანა', 'წაღება და მიტანა <em>თბილისის მასშტაბით</em>',
     'ყოველდღიურად ან თქვენი მოთხოვნით — უწყვეტი მიწოდება, უფასოდ.',
     btn_wa(L_TEXT, 'გრაფიკის შეთანხმება') + BTN_CALL,
-    art='\n    <div class="hero-art wide"><div class="frame"><img src="../assets/photos/delivery-van.webp" width="960" height="720" fetchpriority="high" decoding="async" alt="მიტანის მანქანა სუფთა თეთრეულით ძველი თბილისის ქუჩაზე"></div></div>') + f'''
+    ['თბილისის მასშტაბით', 'ყოველდღიურად', 'უფასოდ'],
+    '<div class="frame">' + photo('delivery-van', 'მიტანის მანქანა სუფთა თეთრეულით ძველი თბილისის ქუჩაზე', True) + '</div>') + f'''
 <section class="soft" aria-labelledby="l-facts">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">მთავარი</p><h2 id="l-facts">როგორ მუშაობს მიწოდება</h2></div>
+    <div class="head reveal"><p class="eyebrow">მთავარი</p><h2 id="l-facts">როგორ მუშაობს მიწოდება</h2><p>ერთი მანქანა, მუდმივი მარშრუტი: თქვენი ობიექტიდან სამრეცხაომდე და უკან.</p></div>
     {ROUTE}
     {facts([('pin', 'თბილისის მასშტაბით', 'ყველა რაიონში'), ('calendar', 'ყოველდღიურად', 'ან თქვენი მოთხოვნით'), ('loop', 'უწყვეტი მიწოდება', 'სუფთა თეთრეული მუდმივად'), ('van', 'უფასოდ', 'წაღებაც და მიტანაც')])}
   </div>
 </section>
 <section aria-labelledby="l-steps">
   <div class="wrap">
-    <div class="head reveal"><p class="eyebrow">ეტაპები</p><h2 id="l-steps">თეთრეულის გზა</h2></div>
+    <div class="head reveal"><p class="eyebrow">ეტაპები</p><h2 id="l-steps">თეთრეულის გზა</h2><p>ხუთი ეტაპი — თითოეული ჩვენი პასუხისმგებლობით.</p></div>
     {steps([('შეთანხმება', 'ვთანხმდებით გრაფიკზე: ყოველდღიურად ან მოთხოვნისამებრ.'), ('წაღება', 'ვიღებთ თქვენი ობიექტიდან.'),
             ('რეცხვა', 'რეცხვა, გაშრობა, დაუთოება, დაკეცვა.'), ('შეფუთვა', 'ტიპი და რაოდენობა თითოეულ შეფუთვაზე.'), ('მიტანა', 'ჩაბარებისას ერთად ვითვლით.')])}
   </div>
@@ -350,7 +384,7 @@ PAGES = [
 ]
 for slug, title, desc, body, schema in PAGES:
     (ROOT / slug).mkdir(exist_ok=True)
-    (ROOT / slug / 'index.html').write_text(page(slug, title, desc, body, slug, schema), encoding='utf8')
+    (ROOT / slug / 'index.html').write_text(stamp(split_heads(page(slug, title, desc, body, slug, schema))), encoding='utf8')
 
 # ---------------------------------------------------------------- sitemap
 base = 'https://rezogvelesiani.github.io/crystal-clean/'

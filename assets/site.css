@@ -563,3 +563,89 @@ h2{margin:8px 0 10px}
 .split-head .head{margin-bottom:0}
 .split-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);box-shadow:var(--shadow)}
 @media (max-width:980px){.split-head{grid-template-columns:1fr;gap:20px}}
+
+/* ======================================================================
+   Layout v2 — one grid for every page
+   - section heads: title left, text right (no empty half rows)
+   - sub-page heroes: copy left, one 4:3 visual right (max 520px)
+   - photos never shown larger than their files (no blur)
+   ====================================================================== */
+.head-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px 56px;align-items:end;max-width:none;margin-bottom:32px}
+.head-split h2{margin-bottom:0}
+.head-split>p{margin:0 0 6px;color:var(--muted);font-size:16.5px;line-height:1.65}
+.process .head-split>p{color:#12302e}
+
+.sub-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;align-items:center;padding:40px 0 clamp(56px,7vw,88px)}
+.sub-copy .cta{margin:24px 0 18px}
+.sub-copy .lead{max-width:560px}
+.sub-art{width:100%;max-width:520px;justify-self:end}
+.sub-art .frame{border-radius:24px;overflow:hidden;aspect-ratio:4/3;border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 60px -30px rgba(14,59,57,.55);background:#fff}
+.sub-art .frame img{display:block;width:100%;height:100%;object-fit:cover}
+.sub-hero h1{font-size:clamp(30px,4vw,48px);margin:10px 0 14px}
+
+/* price card (prices page hero) */
+.price-card{background:#fff;border-radius:24px;padding:32px;box-shadow:0 30px 60px -30px rgba(14,59,57,.55);border:1px solid rgba(255,255,255,.7);position:relative;overflow:hidden}
+.price-card::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--gold-l),var(--gold))}
+.pc-label{font-size:14px;font-weight:700;color:var(--muted)}
+.pc-price{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
+.pc-price b{font-family:var(--serif);font-size:64px;line-height:1;color:var(--teal-dd)}
+.pc-price span{font-size:20px;font-weight:700;color:var(--teal)}
+.pc-sub{color:var(--muted);font-size:15px}
+.pc-list{list-style:none;display:grid;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.pc-list li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px;color:var(--ink)}
+.pc-list .ic{width:22px;height:22px;color:var(--teal)}
+
+/* price tiles: price and unit on one line */
+.pt-price{display:flex;align-items:baseline;gap:5px;justify-content:flex-end}
+.pt-price small{font-size:14px;font-weight:600}
+.ptile.big .pt-price{justify-content:flex-start}
+
+/* hotel items: photo left, tiles right, same height */
+.items-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch}
+.items-photo{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);min-height:280px;max-height:420px}
+.items-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ptiles-2{grid-template-columns:repeat(2,minmax(0,1fr));align-content:space-between}
+
+/* every photo frame is capped: never wider than its file */
+.split-img,.items-photo,.sub-art{max-width:520px}
+.items-photo{max-width:none}
+
+@media (max-width:980px){
+  .head-split{grid-template-columns:1fr;gap:8px;margin-bottom:24px}
+  .sub-grid{grid-template-columns:1fr;gap:32px;padding:28px 0 64px}
+  .sub-art{justify-self:start}
+  .items-split{grid-template-columns:1fr}
+  .items-photo{max-height:340px}
+}
+@media (max-width:600px){
+  .sub-grid{padding:20px 0 52px;gap:24px}
+  .sub-art .frame{border-radius:18px}
+  .price-card{padding:24px}
+  .pc-price b{font-size:52px}
+  .ptiles-2{grid-template-columns:1fr}
+  .items-photo{min-height:0;aspect-ratio:4/3}
+  .sub-copy .cta{display:grid;grid-template-columns:1fr;gap:10px}
+}
+
+/* QA fixes: tiles never push the price out; photos never stretched past their files */
+.ptile{grid-template-columns:auto minmax(0,1fr) auto}
+.pt-name{min-width:0}
+.pt-price b.ask{font-size:14px}
+@media (max-width:1199px){.ptiles-2{grid-template-columns:1fr}}
+@media (max-width:980px){
+  .ptiles-home,.ptiles-top{grid-template-columns:1fr}
+  .ptile.big{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:16px 20px;gap:16px;justify-items:stretch}
+  .ptile.big .pt-ic{width:52px;height:52px}
+  .ptile.big .ic{width:28px;height:28px}
+  .ptile.big .pt-price{justify-content:flex-end}
+  .ptile.big .pt-price b{font-size:26px}
+  .items-photo,.sub-art{max-width:520px}
+}
+@media (min-width:981px){.items-photo{max-height:none}}
+
+/* QA round 2: words never split inside a tile; guest prices in two balanced tables */
+.pt-name b,.pt-name small{overflow-wrap:normal;word-break:keep-all}
+@media (min-width:981px){.items-split{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.ptable-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+@media (max-width:980px){.ptable-grid{grid-template-columns:1fr;gap:0}.ptable-grid .ptable-wrap+.ptable-wrap{border-top:0;border-top-left-radius:0;border-top-right-radius:0}.ptable-grid .ptable-wrap:first-child{border-bottom-left-radius:0;border-bottom-right-radius:0}.ptable-grid .ptable-wrap+.ptable-wrap thead{display:none}}
+@media (max-width:980px){.ptile.big .pt-price{display:flex;justify-content:flex-end;text-align:right}}
