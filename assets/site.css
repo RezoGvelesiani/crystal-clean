@@ -778,12 +778,3 @@ img.hero-deco{height:auto;opacity:.1}
 .route .rt-v{display:none}
 @media (max-width:600px){.route .rt-h{display:none}.route .rt-v{display:block;max-width:360px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.rt-go-v,.rt-ret-v{offset-distance:40%}}
-/* logistics photo steps */
-.pstrip{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.pstrip li{position:relative;background:#fff;border:1px solid #e6e4da;border-radius:var(--r);box-shadow:var(--shadow);display:flex;flex-direction:column}
-.pstrip img{border-radius:var(--r) var(--r) 0 0;display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
-.pstrip b{flex:1;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:700;color:#0e3b39;font-size:1rem}
-.pstrip i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#237a74;color:#fff;font-style:normal;font-size:.9rem}
-.pstrip li:nth-child(4) i{background:#c79b3c}
-@media (min-width:901px){.pstrip li:not(:last-child)::after{content:"→";position:absolute;right:-15px;top:calc(37.5% - 14px);z-index:2;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#fff;color:#237a74;font-weight:700;box-shadow:var(--shadow)}}
-@media (max-width:900px){.pstrip{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pstrip b{font-size:.92rem;padding:10px 12px}}
